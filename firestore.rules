@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    match /teachers/{teacherId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isOwner(teacherId);
+    }
+
+    match /classes/{classId} {
+      allow read: if true; // Students need to read class info to join
+      allow create, update, delete: if isAuthenticated() && request.resource.data.teacherEmail == request.auth.token.email;
+    }
+
+    match /students/{studentId} {
+      allow read, create, update: if true; // Students don't have auth, they join by name/code
+    }
+  }
+}

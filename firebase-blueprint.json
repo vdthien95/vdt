@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Information about a teacher",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Teacher's full name" },
+        "email": { "type": "string", "format": "email", "description": "Teacher's email" },
+        "school": { "type": "string", "description": "Teacher's school name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["name", "email", "school"]
+    },
+    "Class": {
+      "title": "Class",
+      "description": "Information about a class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique class ID" },
+        "name": { "type": "string", "description": "Class name" },
+        "code": { "type": "string", "description": "Unique class code for students to join" },
+        "grade": { "type": "integer", "description": "Grade level" },
+        "teacherEmail": { "type": "string", "description": "Email of the teacher who owns the class" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "grade", "teacherEmail"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Information about a student and their progress",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Student's name" },
+        "classCode": { "type": "string", "description": "Code of the class the student belongs to" },
+        "progress": { "type": "object", "description": "Student's learning progress" },
+        "analysis": { "type": "object", "description": "AI analysis of student's progress" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "classCode"]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Collection of teachers"
+    },
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "Collection of classes"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of students"
+    }
+  }
+}
